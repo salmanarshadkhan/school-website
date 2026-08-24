@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* Class-based dark mode so the user's choice can override the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Surfaces. Components use these instead of literal white/grey so the whole
+     UI can be re-skinned by swapping token values in the .dark block below. */
+  --color-canvas: #f6f7f8;
+  --color-surface: #ffffff;
+  --color-overlay: rgb(23 27 31 / 0.5);
+
+  /* Solid brand fills (buttons, active indicators). Kept separate from the
+     primary-* ramp because that ramp's dark shades flip to light in dark mode,
+     which would otherwise turn primary buttons into pale-on-white. */
+  --color-brand: #0f6444;
+  --color-brand-hover: #0b4f38;
+  --color-brand-active: #0a412f;
+
+  /* Destructive fills. Separate from danger-600 for the same reason as brand:
+     danger-600 flips light in dark mode (it is a text colour there), which
+     would leave white-on-light-red buttons and count badges. */
+  --color-danger-solid: #d92d20;
+  --color-danger-solid-hover: #b42318;
+
+  /* Deep decorative greens (login panel, logo mark) that must stay dark in
+     both themes rather than inverting. */
+  --color-brand-deep-1: #0b4f38;
+  --color-brand-deep-2: #0f6444;
+  --color-brand-deep-3: #0a412f;
+
+  /* Brand — deep academic green + gold accent, inspired by Pakistani school identity */
+  --color-primary-50: #eafbf3;
+  --color-primary-100: #cff3e0;
+  --color-primary-200: #a2e7c4;
+  --color-primary-300: #6dd4a4;
+  --color-primary-400: #3ebb84;
+  --color-primary-500: #1f9c68;
+  --color-primary-600: #147d53;
+  --color-primary-700: #0f6444;
+  --color-primary-800: #0b4f38;
+  --color-primary-900: #0a412f;
+  --color-primary-950: #04241a;
+
+  --color-accent-50: #fdf8ec;
+  --color-accent-100: #faedc7;
+  --color-accent-200: #f5d98a;
+  --color-accent-300: #efc051;
+  --color-accent-400: #e7a827;
+  --color-accent-500: #d4900f;
+  --color-accent-600: #b3720a;
+  --color-accent-700: #8f560c;
+  --color-accent-800: #75450f;
+  --color-accent-900: #613a10;
+
+  --color-ink-50: #f6f7f8;
+  --color-ink-100: #eceef0;
+  --color-ink-200: #d5dade;
+  --color-ink-300: #b1bac1;
+  --color-ink-400: #86929c;
+  --color-ink-500: #67757f;
+  --color-ink-600: #545f6a;
+  --color-ink-700: #454e57;
+  --color-ink-800: #3a424a;
+  --color-ink-900: #262c32;
+  --color-ink-950: #171b1f;
+
+  --color-success-50: #ecfdf3;
+  --color-success-500: #12b76a;
+  --color-success-600: #039855;
+  --color-success-700: #027a48;
+
+  --color-warning-50: #fffaeb;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+
+  --color-danger-50: #fef3f2;
+  --color-danger-500: #f04438;
+  --color-danger-600: #d92d20;
+  --color-danger-700: #b42318;
+
+  --color-info-50: #eff8ff;
+  --color-info-500: #2e90fa;
+  --color-info-600: #1570cd;
+  --color-info-700: #175cd3;
+
+  --color-orange-50: #fff4ed;
+  --color-orange-500: #ff8a4c;
+  --color-orange-600: #ec5f1a;
+  --color-orange-700: #c4460f;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Lexend", "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px 0 rgb(23 27 31 / 0.04), 0 1px 3px 0 rgb(23 27 31 / 0.06);
+  --shadow-card-hover: 0 4px 8px -2px rgb(23 27 31 / 0.08), 0 2px 4px -2px rgb(23 27 31 / 0.06);
+  --shadow-modal: 0 20px 25px -5px rgb(23 27 31 / 0.12), 0 8px 10px -6px rgb(23 27 31 / 0.08);
+
+  --radius-card: 0.875rem;
+  --animate-toast-in: toast-in 0.25s ease-out;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-page-in: page-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-panel-in: panel-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+  Dark theme. Utilities compile to var(--color-*), so re-pointing those
+  variables re-skins every component without touching markup.
+
+  Two deliberate inversions:
+  1. The ink ramp flips — ink-50 becomes the darkest, ink-900 the lightest —
+     so `text-ink-900` stays "primary text" and `bg-ink-50` stays "subtle fill".
+  2. Each hue's -50 tint goes dark while its -700 text shade goes light, so
+     `bg-*-50 text-*-700` badges keep strong contrast instead of inverting into
+     light-on-light. The -500 fills stay vivid because they carry white text.
+*/
+.dark {
+  --color-canvas: #0e1316;
+  --color-surface: #161d21;
+  --color-overlay: rgb(0 0 0 / 0.65);
+
+  --color-brand: #12734d;
+  --color-brand-hover: #16875b;
+  --color-brand-active: #0e5c3d;
+
+  --color-danger-solid: #c9291d;
+  --color-danger-solid-hover: #a81f16;
+
+  --color-brand-deep-1: #0c3f2d;
+  --color-brand-deep-2: #10523a;
+  --color-brand-deep-3: #082a1e;
+
+  --color-ink-50: #1e262b;
+  --color-ink-100: #29333a;
+  --color-ink-200: #38444d;
+  --color-ink-300: #4b5a65;
+  --color-ink-400: #7a8892;
+  --color-ink-500: #98a5af;
+  --color-ink-600: #b2bcc4;
+  --color-ink-700: #c7d0d7;
+  --color-ink-800: #dce2e7;
+  --color-ink-900: #edf1f4;
+  --color-ink-950: #f8fafb;
+
+  --color-primary-50: #0f2f24;
+  --color-primary-100: #16412f;
+  --color-primary-200: #1d5540;
+  --color-primary-300: #2a6f53;
+  --color-primary-400: #3ebb84;
+  --color-primary-500: #4ecb92;
+  --color-primary-600: #63d7a2;
+  --color-primary-700: #7fe0b4;
+  --color-primary-800: #9de9c7;
+  --color-primary-900: #b8f0d8;
+  --color-primary-950: #d9f7e9;
+
+  --color-accent-50: #3a2c08;
+  --color-accent-100: #4d3a09;
+  --color-accent-200: #6b520c;
+  --color-accent-300: #a37c11;
+  --color-accent-400: #d4900f;
+  --color-accent-500: #e7a827;
+  --color-accent-600: #f0c05a;
+  --color-accent-700: #f5d489;
+  --color-accent-800: #f8e3b0;
+  --color-accent-900: #fbeecd;
+
+  --color-success-50: #0d2f1e;
+  --color-success-500: #12b76a;
+  --color-success-600: #34d18a;
+  --color-success-700: #6ee0ad;
+
+  --color-warning-50: #3a2a06;
+  --color-warning-500: #f79009;
+  --color-warning-600: #f7b955;
+  --color-warning-700: #fbd08a;
+
+  --color-danger-50: #3d1512;
+  --color-danger-500: #f04438;
+  --color-danger-600: #f97066;
+  --color-danger-700: #fda29b;
+
+  --color-info-50: #0d2740;
+  --color-info-500: #2e90fa;
+  --color-info-600: #5aabfb;
+  --color-info-700: #90c8fd;
+
+  --color-orange-50: #3d1f0d;
+  --color-orange-500: #ff8a4c;
+  --color-orange-600: #ffa06e;
+  --color-orange-700: #ffbd97;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.45), 0 1px 3px 0 rgb(0 0 0 / 0.35);
+  --shadow-card-hover: 0 4px 8px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Route/page transition — a short lift + fade so navigation feels continuous. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tab-panel transition — lighter than page-in since only the panel swaps. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-900);
+    background-color: var(--color-canvas);
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-ink-300);
+    border-radius: 999px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+
+  /* Users who ask for reduced motion get the same UI without the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

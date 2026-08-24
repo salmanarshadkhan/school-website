@@ -1,0 +1,57 @@
+export const upcomingExams = [
+  {
+    id: "exam-901",
+    subjectId: "sub-cs",
+    type: "Practical Exam",
+    date: "2026-08-28",
+    time: "10:00 AM – 12:00 PM",
+    room: "Computer Lab 1",
+    syllabus: "React fundamentals, database design (up to 3NF), and full SDLC concepts covered in class.",
+  },
+  {
+    id: "exam-902",
+    subjectId: "sub-phy",
+    type: "Final Term Exam",
+    date: "2026-09-02",
+    time: "09:00 AM – 11:00 AM",
+    room: "Examination Hall A",
+    syllabus: "Chapters 1–8: Mechanics, Waves & Oscillations, Thermodynamics.",
+  },
+  {
+    id: "exam-903",
+    subjectId: "sub-math",
+    type: "Final Term Exam",
+    date: "2026-09-04",
+    time: "09:00 AM – 11:30 AM",
+    room: "Examination Hall A",
+    syllabus: "Algebra, Trigonometry, Coordinate Geometry, Introductory Calculus.",
+  },
+  {
+    id: "exam-904",
+    subjectId: "sub-chem",
+    type: "Final Term Exam",
+    date: "2026-09-06",
+    time: "09:00 AM – 11:00 AM",
+    room: "Examination Hall B",
+    syllabus: "Periodic trends, chemical bonding, stoichiometry, and organic chemistry basics.",
+  },
+  {
+    id: "exam-905",
+    subjectId: "sub-eng",
+    type: "Final Term Exam",
+    date: "2026-09-08",
+    time: "09:00 AM – 11:00 AM",
+    room: "Examination Hall A",
+    syllabus: "Essay writing, comprehension, grammar, and the assigned novel (all chapters).",
+  },
+];
+
+export const previousExamResults = [
+  { id: "res-801", examName: "Mid Term Exam 2026", subjectId: "sub-math", date: "2026-07-10", totalMarks: 30, obtainedMarks: 26 },
+  { id: "res-802", examName: "Mid Term Exam 2026", subjectId: "sub-eng", date: "2026-07-11", totalMarks: 30, obtainedMarks: 25 },
+  { id: "res-803", examName: "Mid Term Project 2026", subjectId: "sub-cs", date: "2026-07-12", totalMarks: 30, obtainedMarks: 28 },
+  { id: "res-804", examName: "Mid Term Exam 2026", subjectId: "sub-phy", date: "2026-07-13", totalMarks: 30, obtainedMarks: 27 },
+  { id: "res-805", examName: "Mid Term Exam 2026", subjectId: "sub-chem", date: "2026-07-14", totalMarks: 30, obtainedMarks: 24 },
+  { id: "res-806", examName: "First Term Exam 2025", subjectId: "sub-math", date: "2026-02-15", totalMarks: 100, obtainedMarks: 84 },
+  { id: "res-807", examName: "First Term Exam 2025", subjectId: "sub-eng", date: "2026-02-16", totalMarks: 100, obtainedMarks: 78 },
+];
