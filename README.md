@@ -1,4 +1,4 @@
-# Salman Schools Pakistan — Student LMS
+# Salman International School — Student LMS
 
 A production-quality frontend for a school Learning Management System, built with React + Vite + Tailwind CSS v4. Supports three roles (Student, Teacher, Admin) with role-based routing, a full assignment submission workflow, grading, attendance, timetable, exams, announcements, and notifications.
 

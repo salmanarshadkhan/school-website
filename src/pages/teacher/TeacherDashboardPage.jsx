@@ -33,7 +33,7 @@ export default function TeacherDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold text-ink-900 sm:text-3xl">Welcome back, {user.name.split(" ")[1] || user.name}</h1>
-        <p className="mt-1 text-sm text-ink-500">{user.designation} · Salman Schools Pakistan</p>
+        <p className="mt-1 text-sm text-ink-500">{user.designation} · Salman International School</p>
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

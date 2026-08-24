@@ -42,7 +42,7 @@ export default function TeacherProfilePage() {
           <Avatar name={user?.name} size="xl" />
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-lg font-bold text-ink-900">{user?.name}</h2>
-            <p className="text-sm text-ink-500 capitalize">{user?.role} · Salman Schools Pakistan</p>
+            <p className="text-sm text-ink-500 capitalize">{user?.role} · Salman International School</p>
           </div>
           <Button variant="secondary" icon={Pencil} onClick={() => setEditOpen(true)}>
             Edit Profile

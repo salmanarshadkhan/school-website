@@ -59,7 +59,7 @@ export default function AppLayout({ role }) {
         onConfirm={handleLogout}
         loading={loggingOut}
         variant="danger"
-        title="Log out of Salman Schools LMS?"
+        title="Log out of Salman International School LMS?"
         description="You'll need to sign in again to access your dashboard, assignments, and grades."
         confirmLabel="Log Out"
       />

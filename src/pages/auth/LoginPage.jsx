@@ -75,7 +75,7 @@ export default function LoginPage() {
             parents alike.
           </p>
         </div>
-        <p className="relative text-sm text-white/60">© 2026 Salman Schools Pakistan. All rights reserved.</p>
+        <p className="relative text-sm text-white/60">© 2026 Salman International School. All rights reserved.</p>
       </div>
 
       {/* Form panel */}
@@ -86,7 +86,7 @@ export default function LoginPage() {
           </div>
 
           <h1 className="font-display text-2xl font-bold text-ink-900">Welcome back</h1>
-          <p className="mt-1.5 text-sm text-ink-500">Sign in to your Salman Schools LMS account.</p>
+          <p className="mt-1.5 text-sm text-ink-500">Sign in to your Salman International School LMS account.</p>
 
           {serverError && (
             <div className="mt-5 rounded-xl border border-danger-100 bg-danger-50 px-4 py-3 text-sm font-medium text-danger-700">

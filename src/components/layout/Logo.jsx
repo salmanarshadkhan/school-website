@@ -28,8 +28,8 @@ export default function Logo({ className, showName = true, size = "md" }) {
       </div>
       {showName && (
         <div className="min-w-0 leading-tight">
-          <p className="truncate font-display text-sm font-bold text-ink-900 sm:text-base">Salman Schools</p>
-          <p className="truncate text-[11px] font-medium tracking-wide text-accent-600 uppercase">Pakistan</p>
+          <p className="truncate font-display text-sm font-bold text-ink-900 sm:text-base">Salman International</p>
+          <p className="truncate text-[11px] font-medium tracking-wide text-accent-600 uppercase">School</p>
         </div>
       )}
     </div>
